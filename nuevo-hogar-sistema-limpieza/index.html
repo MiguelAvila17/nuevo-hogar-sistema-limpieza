@@ -14,8 +14,11 @@
       <a href="#servicios">Servicios</a>
       <a href="#cotizar">Cotizar</a>
       <a href="#personal">Personal</a>
+      <a href="#panel" id="navPanel" class="hidden">Panel</a>
     </nav>
-    <button class="btn btn-outline" id="loginOpen">Iniciar sesión</button>
+    <div class="auth-slot" id="authSlot">
+      <button class="btn btn-outline" id="loginOpen">Iniciar sesión</button>
+    </div>
   </header>
 
   <main>
@@ -77,6 +80,15 @@
       </form>
     </section>
 
+    <section class="section history-section hidden" id="historial">
+      <div class="section-heading">
+        <span class="eyebrow">TU ACTIVIDAD</span>
+        <h2>Mis cotizaciones</h2>
+        <p>Historial de cotizaciones guardadas en este dispositivo.</p>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
     <section class="section staff-section" id="personal">
       <div class="section-heading">
         <span class="eyebrow">NUESTRO EQUIPO</span>
@@ -91,6 +103,39 @@
       <p class="disclaimer">La disponibilidad mostrada es información de demostración del prototipo.</p>
     </section>
 
+    <section class="section admin-section hidden" id="panel">
+      <div class="section-heading">
+        <span class="eyebrow">ADMINISTRACIÓN</span>
+        <h2>Panel de control</h2>
+        <p>Resumen de cotizaciones y gestión del personal registrado.</p>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="admin-columns">
+        <div class="admin-block">
+          <h3>Cotizaciones registradas</h3>
+          <div class="table-wrap">
+            <table class="admin-table" id="adminQuotes">
+              <thead><tr><th>Cliente</th><th>Servicio</th><th>m²</th><th>Total</th><th>Fecha</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="admin-block">
+          <h3>Personal</h3>
+          <form class="staff-form" id="staffForm">
+            <input id="staffName" placeholder="Nombre del empleado" required>
+            <select id="staffRole">
+              <option>Limpiador(a)</option>
+              <option>Supervisor(a)</option>
+              <option>Recepcionista</option>
+            </select>
+            <button class="btn btn-primary" type="submit">Agregar</button>
+          </form>
+          <div class="staff-admin-list" id="staffAdminList"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="cta">
       <h2>¿Listo para disfrutar de un espacio limpio?</h2>
       <p>Calcula tu presupuesto y conoce nuestros servicios.</p>
@@ -102,15 +147,20 @@
 
   <dialog id="loginDialog">
     <form method="dialog" class="login-form" id="loginForm">
-      <button class="close" aria-label="Cerrar">×</button>
-      <span class="eyebrow">BIENVENIDO</span>
-      <h2>Iniciar sesión</h2>
+      <button type="button" class="close" aria-label="Cerrar" id="loginClose">×</button>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="login">Iniciar sesión</button>
+        <button type="button" class="tab" data-tab="register">Registrarse</button>
+      </div>
+      <h2 id="authTitle">Iniciar sesión</h2>
       <label for="email">Correo electrónico</label>
       <input id="email" type="email" placeholder="correo@ejemplo.com" required>
       <label for="password">Contraseña</label>
       <input id="password" type="password" placeholder="Contraseña" required>
-      <button class="btn btn-primary full" type="submit">Entrar</button>
-      <p class="login-message" id="loginMessage">Prototipo visual: la autenticación real aún no está conectada.</p>
+      <label for="password2" id="password2Label" class="hidden">Confirmar contraseña</label>
+      <input id="password2" type="password" placeholder="Repite la contraseña" class="hidden">
+      <button class="btn btn-primary full" type="submit" id="authSubmit">Entrar</button>
+      <p class="login-message" id="loginMessage">Cuenta de administrador de prueba: admin@nuevohogar.com / admin123</p>
     </form>
   </dialog>
   <script src="script.js"></script>
