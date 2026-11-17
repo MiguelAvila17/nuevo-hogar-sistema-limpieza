@@ -17,8 +17,14 @@ Prototipo web académico para consultar servicios de limpieza, calcular presupue
 - Calculadora de presupuesto por tipo de servicio y metros cuadrados.
 - Servicios adicionales de ventanas y alfombras.
 - Cotización imprimible o guardable como PDF desde el navegador.
-- Vista demostrativa de disponibilidad del personal.
-- Ventana de inicio de sesión de demostración.
+- Registro e inicio de sesión de usuarios (persistencia en el navegador).
+- Historial de cotizaciones guardadas por usuario.
+- Panel de administración: estadísticas, listado de cotizaciones y gestión de personal (agregar, activar/desactivar y eliminar).
+- Vista de disponibilidad del personal conectada a los datos del sistema.
+
+## Cuenta de prueba
+- Administrador: `admin@nuevohogar.com` / `admin123`
+- Los usuarios nuevos se registran como clientes.
 
 ## Nota
-Este proyecto es un prototipo frontend. Las tarifas son valores demostrativos y el inicio de sesión, la base de datos, la administración real de usuarios y la generación de cotizaciones persistentes aún no están conectados.
+Prototipo frontend sin servidor: los usuarios, la sesión, las cotizaciones y el personal se guardan en el `localStorage` del navegador. Las tarifas son valores demostrativos. Para una versión en producción faltaría conectar un backend con base de datos real.
