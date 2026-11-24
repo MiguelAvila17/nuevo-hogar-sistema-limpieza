@@ -58,6 +58,12 @@
       </div>
       <form class="quote-form" id="quoteForm">
         <h3>Detalles del servicio</h3>
+        <label for="cliente">Nombre del cliente</label>
+        <input id="cliente" type="text" placeholder="Tu nombre" required>
+        <label for="emailCliente">Correo electrónico</label>
+        <input id="emailCliente" type="email" placeholder="correo@ejemplo.com" required>
+        <label for="telefonoCliente">Teléfono</label>
+        <input id="telefonoCliente" type="tel" placeholder="Ej. 6681 234 567" required>
         <label for="tipo">Tipo de servicio</label>
         <select id="tipo" required>
           <option value="hogar">Limpieza de hogar</option>
@@ -163,6 +169,7 @@
       <p class="login-message" id="loginMessage">Cuenta de administrador de prueba: admin@nuevohogar.com / admin123</p>
     </form>
   </dialog>
+  <div class="print-document" id="printDocument"></div>
   <script src="script.js"></script>
 </body>
 </html>

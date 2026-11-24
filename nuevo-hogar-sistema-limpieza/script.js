@@ -203,6 +203,9 @@ let ultimaCotizacion = null;
 quoteForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
+  const cliente = document.getElementById("cliente").value.trim();
+  const emailCliente = document.getElementById("emailCliente").value.trim();
+  const telefonoCliente = document.getElementById("telefonoCliente").value.trim();
   const tipo = document.getElementById("tipo").value;
   const propiedad = document.getElementById("propiedad").value;
   const metros = Number(document.getElementById("metros").value);
@@ -217,11 +220,18 @@ quoteForm.addEventListener("submit", (event) => {
   // Precios de prueba, se pueden mover
   const tarifas = { hogar: 18, oficina: 22, local: 25 };
   const nombres = { hogar: "Limpieza de hogar", oficina: "Limpieza de oficina", local: "Limpieza de local comercial" };
-  const base = metros * tarifas[tipo];
+  const tarifa = tarifas[tipo];
+  const base = metros * tarifa;
   const extras = (ventanas ? 150 : 0) + (alfombras ? 200 : 0);
-  const total = base + extras;
+  const subtotal = base + extras;
+  const descuento = subtotal * 0.10;
+  const total = subtotal - descuento;
 
-  ultimaCotizacion = { tipo: nombres[tipo], propiedad, metros, base, extras, total, ventanas, alfombras };
+  ultimaCotizacion = {
+    cliente, emailCliente, telefonoCliente,
+    tipo: nombres[tipo], tarifa, propiedad, metros, base, extras, ventanas, alfombras,
+    subtotal, descuento, total,
+  };
 
   const usuario = sesionActual();
   let aviso = "";
@@ -230,7 +240,7 @@ quoteForm.addEventListener("submit", (event) => {
     cotizaciones.unshift({
       id: Date.now(),
       correo: usuario.email,
-      nombre: usuario.nombre,
+      nombre: cliente,
       tipo: nombres[tipo],
       metros,
       extras,
@@ -251,14 +261,77 @@ quoteForm.addEventListener("submit", (event) => {
     <div>${nombres[tipo]} · ${metros} m²</div>
     <div>Servicio base: ${formatoMoneda(base)}</div>
     <div>Adicionales: ${formatoMoneda(extras)}</div>
+    <div>Subtotal: ${formatoMoneda(subtotal)}</div>
+    <div>Descuento 10%: -${formatoMoneda(descuento)}</div>
     ${aviso}`;
   printQuote.classList.remove("hidden");
 });
 
 printQuote.addEventListener("click", () => {
   if (!ultimaCotizacion) return;
+  construirDocumentoImprimible(ultimaCotizacion);
   window.print();
 });
+
+// Arma la hoja de cotización con el formato de la imagen
+function construirDocumentoImprimible(c) {
+  const items = [`<tr><td>${c.tipo}</td><td>${c.metros}</td><td>${formatoMoneda(c.tarifa)}</td><td>${formatoMoneda(c.base)}</td></tr>`];
+  if (c.ventanas) items.push(`<tr><td>Limpieza de ventanas</td><td>1</td><td>${formatoMoneda(150)}</td><td>${formatoMoneda(150)}</td></tr>`);
+  if (c.alfombras) items.push(`<tr><td>Limpieza de alfombras</td><td>1</td><td>${formatoMoneda(200)}</td><td>${formatoMoneda(200)}</td></tr>`);
+
+  const fecha = new Date().toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
+
+  document.getElementById("printDocument").innerHTML = `
+    <div class="doc-page">
+      <div class="doc-header">
+        <div class="doc-brand">
+          <svg class="doc-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 5 C55 30 75 45 75 70 C75 80 65 85 50 85 C35 85 25 80 25 70 C25 45 45 30 50 5 Z" fill="#9aa6a0"/>
+            <path d="M50 5 C45 30 25 45 25 70 C25 80 35 85 50 85 Z" fill="#71817c"/>
+            <path d="M50 15 C53 30 65 42 65 62 C65 70 59 75 50 75 C41 75 35 70 35 62 C35 42 47 30 50 15 Z" fill="#b8c2bd"/>
+            <path d="M50 15 C47 30 35 42 35 62 C35 70 41 75 50 75 Z" fill="#9aa6a0"/>
+            <path d="M50 25 C52 38 58 47 58 58 C58 63 54 67 50 67 C46 67 42 63 42 58 C42 47 48 38 50 25 Z" fill="#cfd6d2"/>
+          </svg>
+          <div><h1>NUEVO HOGAR</h1><p>Servicios de limpieza</p></div>
+        </div>
+        <div class="doc-date">${fecha}</div>
+      </div>
+
+      <div class="doc-client">
+        <h2>${c.cliente}</h2>
+        <p>${c.emailCliente}</p>
+        <p>${c.telefonoCliente}</p>
+      </div>
+
+      <table class="doc-table">
+        <thead><tr><th>Descripción</th><th>Cantidad</th><th>Und</th><th>Total</th></tr></thead>
+        <tbody>${items.join("")}</tbody>
+      </table>
+
+      <div class="doc-summary">
+        <div><span>SUBTOTAL:</span><strong>${formatoMoneda(c.subtotal)}</strong></div>
+        <div><span>DESCUENTO 10%</span><strong>${formatoMoneda(c.descuento)}</strong></div>
+        <div class="doc-total"><span>TOTAL:</span><strong>${formatoMoneda(c.total)}</strong></div>
+      </div>
+
+      <div class="doc-footer-area">
+        <div class="doc-note">
+          <h3>Nota:</h3>
+          <p>La cotización es válida por 7 días. La fecha de ejecución del servicio se coordinará según disponibilidad.</p>
+        </div>
+        <div class="doc-signature">
+          <div class="doc-sign-line"></div>
+          <p>Nombre y firma</p>
+        </div>
+      </div>
+
+      <div class="doc-contact">
+        <span>📞 (668) 123-4567</span>
+        <span>✉ contacto@nuevohogar.com</span>
+        <span>◎ @nuevohogar</span>
+      </div>
+    </div>`;
+}
 
 // Login y registro
 const dialog = document.getElementById("loginDialog");
