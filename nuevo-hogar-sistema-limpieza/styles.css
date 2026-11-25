@@ -8,12 +8,12 @@
 /* Documento de cotización (solo se ve al imprimir) */
 .print-document{display:none}
 @media print{
-  body *{visibility:hidden}
-  .print-document,.print-document *{visibility:visible}
-  .print-document{display:block;position:absolute;left:0;top:0;width:100%}
-  @page{margin:0}
+  html,body{margin:0!important;padding:0!important}
+  body > *:not(.print-document){display:none!important}
+  .print-document{display:block!important}
+  @page{margin:0;size:A4}
 }
-.doc-page{font-family:'DM Sans',Arial,sans-serif;color:#243b39;padding:60px 70px;min-height:100vh;background:#fff}
+.doc-page{font-family:'DM Sans',Arial,sans-serif;color:#243b39;padding:60px 70px;min-height:100vh;background:#fff;box-sizing:border-box;overflow:hidden}
 .doc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:45px}
 .doc-brand{display:flex;align-items:center;gap:18px}
 .doc-logo{width:90px;height:90px}
